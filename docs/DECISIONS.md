@@ -28,3 +28,13 @@ Alex: public contact/sender changed from kevin@qitta.ae to hello@qitta.ae
 (alias of Kevin's mailbox at Hostinger). Kevin remains moderator/admin at
 kevin@qitta.ae. EMAIL_FROM, QITTA_PRIVACY_EMAIL and Supabase Auth SMTP
 sender updated to hello@qitta.ae.
+
+## 2026-12-16 — Cron scheduler live (Supabase pg_cron)
+
+Supabase pg_cron + pg_net (not Vercel Cron; Hobby is daily-only and design
+already specified Supabase). Jobs: qitta-notifications */5 -> GET
+/api/notifications; qitta-nightly 22:00 UTC (02:00 Dubai) -> GET /api/cron.
+Production CRON_SECRET rotated and mirrored in Vault qitta_cron_secret;
+qitta_app_origin=https://qitta-steel.vercel.app until DNS cutover, then
+update Vault origin to https://qitta.ae. Manual pg_net trigger returned
+200 sent:0 (outbox empty).
