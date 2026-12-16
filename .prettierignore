@@ -1,0 +1,7 @@
+node_modules
+dist
+.next
+vendor
+lib/generated
+supabase/migrations
+pnpm-lock.yaml

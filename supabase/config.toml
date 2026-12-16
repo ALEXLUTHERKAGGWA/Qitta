@@ -1,0 +1,26 @@
+project_id = "qitta"
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+[db]
+port = 54322
+major_version = 17
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/"]
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+[auth.sms]
+enable_signup = false
+enable_confirmations = true
+[auth.rate_limit]
+email_sent = 5
+sms_sent = 5
+sign_in_sign_ups = 10
+token_verifications = 10

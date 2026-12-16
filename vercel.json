@@ -1,0 +1,5 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "pnpm build:next",
+  "devCommand": "pnpm dev:next"
+}
