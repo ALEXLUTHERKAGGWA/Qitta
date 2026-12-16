@@ -1,10 +1,9 @@
 'use client';
 import { rememberOAuthCat } from '@/lib/auth-return';
-import { normalizePhone, validPhone } from '@/lib/domain';
 import { localeCookie } from '@/lib/locale-preference';
 import { demoAdopter, rescuerIds } from '@/lib/seed';
 import { getSupabase } from '@/lib/supabase';
-import { ArrowUpRight, PawPrint, Phone } from 'lucide-react';
+import { ArrowUpRight, PawPrint } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Field, useBusy, useQitta } from './context';
 declare global {
@@ -79,7 +78,7 @@ export function AuthForm() {
       id: rescuer ? rescuerIds[0] : demoAdopter,
       role,
       name: rescuer ? 'Sandy Paws Collective' : 'Demo Adopter',
-      phone_verified: false,
+      email_verified: true,
     });
     close();
     setPage(rescuer ? 'workspace' : 'home');
@@ -206,7 +205,7 @@ export function AuthForm() {
                   const signed = await syncSession();
                   if (!signed) throw Error('securityError');
                   notify(t.signedIn);
-                  if (cat) open(signed.phone_verified ? 'profile' : 'phone', cat);
+                  if (cat) open('profile', cat);
                   else close();
                 }
               }).finally(() => setBusy(false));
@@ -308,113 +307,3 @@ export function PasswordRecoveryForm() {
   );
 }
 
-export function PhoneForm() {
-  const { t, session, setSession, demo, cat, open, notify } = useQitta();
-  const [phone, setPhone] = useState('+971');
-  const [otp, setOtp] = useState('');
-  const [sent, setSent] = useState(false);
-  const [resendAt, setResendAt] = useState(0);
-  const [remaining, setRemaining] = useState(0);
-  useEffect(() => {
-    if (!resendAt) return;
-    const tick = () => setRemaining(Math.max(0, Math.ceil((resendAt - Date.now()) / 1000)));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [resendAt]);
-  const [busy, setBusy] = useState(false);
-  const run = useBusy();
-  return (
-    <>
-      <div className="form-heading">
-        <Phone size={28} />
-        <h2>{t.phoneTitle}</h2>
-        <p>{t.phoneDesc}</p>
-      </div>
-      {demo && <div className="info-note">{t.demoPhone}</div>}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setBusy(true);
-          run(async () => {
-            if (!validPhone(phone)) throw Error('phoneError');
-            if (!sent) {
-              const sb = await getSupabase();
-              if (!sb) throw Error('demoReadOnly');
-              const { error } = await sb.auth.updateUser({ phone: normalizePhone(phone) });
-              if (error) throw error;
-              setSent(true);
-              setResendAt(Date.now() + 60000);
-              notify(t.otpSent);
-            } else {
-              const sb = await getSupabase();
-              if (!sb) throw Error('demoReadOnly');
-              const { error } = await sb.auth.verifyOtp({
-                phone: normalizePhone(phone),
-                token: otp,
-                type: 'phone_change',
-              });
-              if (error) throw error;
-              setSession({ ...session!, phone_verified: true });
-              notify(t.verifiedPhone);
-              open('profile', cat || undefined);
-            }
-          }).finally(() => setBusy(false));
-        }}
-      >
-        <Field label={t.phone}>
-          <input
-            dir="ltr"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            value={phone}
-            required
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </Field>
-        {sent && (
-          <Field label={t.otp}>
-            <input
-              dir="ltr"
-              inputMode="numeric"
-              pattern="[0-9]{6}"
-              autoComplete="one-time-code"
-              value={otp}
-              required
-              maxLength={6}
-              onChange={(e) => setOtp(e.target.value)}
-            />
-          </Field>
-        )}
-        <button className="button full" disabled={busy}>
-          {busy ? t.wait : sent ? t.verifyOtp : t.sendOtp}
-          <ArrowUpRight size={16} />
-        </button>
-        {sent && (
-          <button
-            type="button"
-            className="auth-toggle"
-            disabled={busy || remaining > 0}
-            onClick={() =>
-              run(async () => {
-                const sb = await getSupabase();
-                if (!sb) throw Error('demoReadOnly');
-                const { error } = await sb.auth.resend({
-                  type: 'phone_change',
-                  phone: normalizePhone(phone),
-                });
-                if (error) throw error;
-                setResendAt(Date.now() + 60000);
-                notify(t.otpSent);
-              })
-            }
-          >
-            {t.resendCode}
-            {remaining > 0 ? ' (' + remaining + ')' : ''}
-          </button>
-        )}
-      </form>
-    </>
-  );
-}

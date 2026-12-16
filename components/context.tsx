@@ -9,7 +9,7 @@ export interface Session {
   id: string;
   role: Role;
   name: string;
-  phone_verified: boolean;
+  email_verified: boolean;
   deleting?: boolean;
 }
 export interface Report {

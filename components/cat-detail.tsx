@@ -59,8 +59,8 @@ export function CatDetail({ cat: c, standalone = false }: { cat: Cat; standalone
       open('auth', c);
       return;
     }
-    if (!session.phone_verified) {
-      open('phone', c);
+    if (!session.email_verified) {
+      notify(t.checkEmail);
       return;
     }
     if (!state.profile) {

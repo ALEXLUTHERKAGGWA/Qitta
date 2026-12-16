@@ -10,7 +10,6 @@ import {
   AuthForm,
   ListingForm,
   PasswordRecoveryForm,
-  PhoneForm,
   ProfileForm,
   RescuerForm,
 } from './forms';
@@ -60,17 +59,6 @@ export default function Qitta({
         {modal === 'auth' && (
           <Modal title={t.welcome}>
             <AuthForm />
-          </Modal>
-        )}
-        {modal === 'phone' && (
-          <Modal title={t.phoneTitle}>
-            {value.demo ? (
-              <p className="info-note">{t.demoReadOnly}</p>
-            ) : (
-              <>
-                <PhoneForm />
-              </>
-            )}
           </Modal>
         )}
         {modal === 'profile' && (

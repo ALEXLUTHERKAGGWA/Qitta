@@ -1,5 +1,13 @@
 'use client';
-import { areas, emirates, type AdopterProfile, type Cat, type Emirate } from '@/lib/domain';
+import {
+  areas,
+  emirates,
+  normalizePhone,
+  validPhone,
+  type AdopterProfile,
+  type Cat,
+  type Emirate,
+} from '@/lib/domain';
 import { ArrowUpRight, PawPrint, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Captcha } from './auth-forms';
@@ -22,6 +30,7 @@ export function ProfileForm() {
       relocation_plan: '',
       adult: false,
       consent: false,
+      contact_phone: '',
     },
   );
   const [busy, setBusy] = useState(false);
@@ -41,7 +50,11 @@ export function ProfileForm() {
           run(async () => {
             if (!p.adult || !p.consent || !p.netted || !p.pets_allowed)
               throw Error('profileIncomplete');
-            await act('save_profile', { profile: p });
+            const contactPhone = (p.contact_phone || '').trim();
+            if (contactPhone && !validPhone(contactPhone)) throw Error('phoneError');
+            await act('save_profile', {
+              profile: { ...p, contact_phone: contactPhone ? normalizePhone(contactPhone) : '' },
+            });
             notify(t.success);
             if (cat) open('apply', cat);
             else close();
@@ -56,6 +69,18 @@ export function ProfileForm() {
               onChange={(e) => set('full_name', e.target.value)}
               autoComplete="name"
             />
+          </Field>
+          <Field label={t.contactPhone}>
+            <input
+              dir="ltr"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="+971 5X XXX XXXX"
+              value={p.contact_phone || ''}
+              onChange={(e) => set('contact_phone', e.target.value)}
+            />
+            <small>{t.contactPhoneHint}</small>
           </Field>
           <Field label={t.emirate}>
             <select
