@@ -15,3 +15,7 @@ Alex decided: registration by email only for now. No SMS / phone OTP.
   licence, e&/du registration) from the launch critical path.
 - Phone OTP may be added later as a step-up before applying once the
   legal-entity/SMS track is sorted. Email-only now does not block that.
+
+## 2026-12-16 — Contact email
+
+kevin@qitta.ae is a real, monitored mailbox (Alex confirmed).
