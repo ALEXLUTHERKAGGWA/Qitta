@@ -50,3 +50,6 @@ Alex decided:
 - Adoption fees are rescuer-set to recover vet costs, shown upfront on
   the cat profile before applying, paid directly adopter -> rescuer at
   handover. Qitta takes no cut in v1. No fee amount is stated in policy.
+
+## 2026-12-16 — DNS cutover to Vercel
+qitta.ae apex A -> 76.76.21.21, www CNAME -> cname.vercel-dns.com (308 to apex), TTL 300. Mail/Resend DNS preserved. Cron Vault origin updated to https://qitta.ae. Rollback: apex A 162.159.143.30 + 172.66.3.26, www CNAME qitta.ae.
