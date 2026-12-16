@@ -3,10 +3,9 @@
 ## Release checks
 
 1. Confirm the legal entity that operates Qitta and its public privacy mailbox and address. Complete the English and Arabic controller disclosures with actual suppliers, processing locations, transfer safeguards, and retention periods. Review the application privacy notice and the agreement with the operator's lawyer. Have them check the exact stored clauses, the two typed names and timestamps, and a sample PDF in each language. Record that approval in the operator's records.
-2. Configure a Supabase Auth SMS provider with a confirmed UAE transactional OTP route. Supabase supports Twilio Verify. Ask the provider to confirm service availability and registration for the account before enabling it. Twilio and Vonage both report holds on new UAE alphanumeric Sender ID registration. Test a full phone change and verified application with real e& and du numbers in staging. [Supabase phone Auth](https://supabase.com/docs/guides/auth/phone-login) · [Twilio registration status](https://help.twilio.com/articles/360046382293) · [Vonage UAE restrictions](https://api.support.vonage.com/hc/en-us/articles/204017363-UAE-SMS-Features-and-Restrictions)
-3. Verify the Resend sending domain. Test a meeting email, unread chat after handover, the countersigned PDF, and a deletion-code email on staging accounts. Expired codes and codes from another session must fail. The deletion code lasts ten minutes, with five guesses per issue and three issues per hour.
-4. Install the schedules below and observe successful HTTP responses. Verify that queued emails drain and the health, media, reminders and retention phases complete. Use the diagnostics below for failures.
-5. Use a physical iPhone to test the video steps below. Verify a listing and an agreement in each language on mobile. Enable live adoption after these checks and the operator's sign-off.
+2. Verify the Resend sending domain. Test a meeting email, unread chat after handover, the countersigned PDF, and a deletion-code email on staging accounts. Expired codes and codes from another session must fail. The deletion code lasts ten minutes, with five guesses per issue and three issues per hour.
+3. Install the schedules below and observe successful HTTP responses. Verify that queued emails drain and the health, media, reminders and retention phases complete. Use the diagnostics below for failures.
+4. Use a physical iPhone to test the video steps below. Verify a listing and an agreement in each language on mobile. Enable live adoption after these checks and the operator's sign-off.
 
 The published site can serve its sample catalogue during preparation. Keep real sign-ups disabled in the Auth project until launch approval. Use test identities in a separate staging project.
 

@@ -82,12 +82,13 @@ test('server WebP scrubber removes EXIF and GPS metadata', () => {
   assert.equal(out.length, 12 + img.length);
   assert.throws(() => scrubWebp(new Uint8Array(20)));
 });
-test('stored UAE phones accept Supabase canonical format and optional plus', async () => {
-  const { storedPhoneVerified } = await import('../lib/domain.ts');
-  assert(storedPhoneVerified('971501234567', '2026-11-03'));
-  assert(storedPhoneVerified('+971501234567', '2026-11-03'));
-  assert(!storedPhoneVerified('971501234567', null));
-  assert(!storedPhoneVerified('97141234567', true));
+test('UAE contact phones normalize and validate without verification', async () => {
+  const { normalizePhone, validPhone } = await import('../lib/domain.ts');
+  assert.equal(normalizePhone('0501234567'), '+971501234567');
+  assert.equal(normalizePhone('971501234567'), '+971501234567');
+  assert(validPhone('+971501234567'));
+  assert(!validPhone('+97141234567'));
+  assert(!validPhone(''));
 });
 test('Dubai calendar dates match SQL around midnight and the health gate uses the same date', async () => {
   const { dubaiToday } = await import('../lib/domain.ts');
