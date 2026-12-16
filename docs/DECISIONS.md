@@ -19,3 +19,12 @@ Alex decided: registration by email only for now. No SMS / phone OTP.
 ## 2026-12-16 — Contact email
 
 kevin@qitta.ae is a real, monitored mailbox (Alex confirmed).
+- Kevin is Qitta's moderator/admin. kevin@qitta.ae is the public
+  privacy/support contact and app email sender for now (Alex, 2026-12-16).
+
+## 2026-12-16 — Public email hello@qitta.ae
+
+Alex: public contact/sender changed from kevin@qitta.ae to hello@qitta.ae
+(alias of Kevin's mailbox at Hostinger). Kevin remains moderator/admin at
+kevin@qitta.ae. EMAIL_FROM, QITTA_PRIVACY_EMAIL and Supabase Auth SMTP
+sender updated to hello@qitta.ae.
