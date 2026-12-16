@@ -304,8 +304,14 @@ const en = {
   instagram: 'Instagram URL',
   website: 'Website URL',
   clinic: 'Partner veterinary clinic',
-  whatsappOpt: 'Optional WhatsApp mobile',
+  whatsappOpt: 'WhatsApp mobile (required for verification)',
   whatsappConsent: 'Let signed-in users contact me on WhatsApp from my rescuer card.',
+  catsInCare: 'Cats currently in your care',
+  vetReference: 'Vet clinic reference (clinic, vet name, how they know you)',
+  idProof: 'Emirates ID photo (private, admins only)',
+  proofHelp:
+    'Verification is manual. Provide at least one: an established rescue social account above, a vet clinic reference, or an Emirates ID photo. Unverified rescuers cannot publish listings.',
+  idProofProvided: 'Emirates ID proof provided',
   rescuePledge:
     'I list rescued cats only. I will not sell, breed, collect deposits, or ask for payment before a meeting.',
   requestApproval: 'Request rescuer approval',
