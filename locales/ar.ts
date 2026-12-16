@@ -46,7 +46,7 @@ const ar: Dictionary = {
   heroCatDesc: 'محترف القيلولة. صديقك القادم.',
   heroNote: 'بداية العمر معاً، كلمة مرحباً.',
   rescueOnly: 'للإنقاذ فقط. دائماً.',
-  noSales: 'لا بيع. لا تربية تجارية. فقط فرص جديدة.',
+  noSales: 'تبنَّ، لا تشترِ',
   verifiedRescuers: 'منقذون موثوقون',
   checkedCats: 'سجلات بيطرية مدققة',
   madeForUae: 'لحياة جميلة في الإمارات',

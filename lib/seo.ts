@@ -8,12 +8,12 @@ export const homepageCopy = {
   en: {
     title: 'Adopt a Rescue Cat in the UAE',
     description:
-      'Meet rescued cats looking for homes across the UAE. Verified rescuers, vet records checked, no sales and no breeders.',
+      'Meet rescued cats looking for homes across the UAE. Verified rescuers, vet records checked. Adopt, don\'t shop.',
   },
   ar: {
     title: 'تبنّي قطط مُنقَذة في الإمارات',
     description:
-      'تعرّف على قطط مُنقَذة تبحث عن بيت في الإمارات. مُنقِذون موثَّقون وسجلات بيطرية مُراجَعة، بلا بيع وبلا مُربّين.',
+      'تعرّف على قطط مُنقَذة تبحث عن بيت في الإمارات. مُنقِذون موثَّقون وسجلات بيطرية مُراجَعة. تبنَّ، لا تشترِ.',
   },
 };
 const brand = (locale: Locale) => (locale === 'ar' ? 'قطة' : 'Qitta');

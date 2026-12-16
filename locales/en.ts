@@ -46,7 +46,7 @@ const en = {
   heroCatDesc: 'Professional napper. Future best friend.',
   heroNote: 'Your forever starts with a hello.',
   rescueOnly: 'Rescue only. Always.',
-  noSales: 'No sales. No breeders. Just second chances.',
+  noSales: "Adopt, Don't Shop",
   verifiedRescuers: 'Verified rescuers',
   checkedCats: 'Vet records checked',
   madeForUae: 'Made for life in the UAE',

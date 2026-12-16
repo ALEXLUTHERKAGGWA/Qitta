@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Locale } from '@/lib/domain';
 import { siteOrigin } from '@/lib/public-routes';
 import { LocaleProvider } from './locale-provider';
+import { Interactive } from './interactive';
 import '@/app/globals.css';
 
 export const siteMetadata: Metadata = {
@@ -15,6 +16,7 @@ export function PublicRootLayout({ children, locale }: { children: ReactNode; lo
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body className="antialiased">
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
+        <Interactive />
       </body>
     </html>
   );

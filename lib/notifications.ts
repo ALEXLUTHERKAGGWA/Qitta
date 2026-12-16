@@ -129,7 +129,7 @@ export function notificationEmail(task: MailTask, locale: Locale, origin: string
     subject,
     text,
     url: url.href,
-    html: `<div dir="${locale === 'ar' ? 'rtl' : 'ltr'}" style="font-family:Arial,sans-serif;color:#2b302a"><h2>${escape(subject)}</h2><p>${escape(text)}</p><p>${escape(t.safety)}</p><p><a href="${escape(url.href)}">${escape(t.emailOpen)}</a></p></div>`,
+    html: `<div dir="${locale === 'ar' ? 'rtl' : 'ltr'}" style="font-family:Arial,sans-serif;color:#1e2b23"><h2>${escape(subject)}</h2><p>${escape(text)}</p><p>${escape(t.safety)}</p><p><a href="${escape(url.href)}">${escape(t.emailOpen)}</a></p></div>`,
   };
 }
 export function safeError(error: unknown) {
