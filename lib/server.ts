@@ -5,7 +5,7 @@ import { after } from 'next/server';
 import { ZodError } from 'zod';
 import agreementTerms from '../contracts/adoption-v2.json';
 import { agreementPdf } from './agreement';
-import { storedPhoneVerified, type Application, type Locale } from './domain';
+import type { Application, Locale } from './domain';
 import { apiErrorKey } from './errors';
 import { imageExtension, scrubImage } from './image-scrub';
 import { scrubMp4 } from './mp4';
@@ -485,7 +485,7 @@ export async function handle(req: Request) {
           id: u.id,
           role: p.data.role,
           name: p.data.full_name || u.email?.split('@')[0],
-          phone_verified: storedPhoneVerified(u.phone, u.phone_confirmed_at),
+          email_verified: !!u.email_confirmed_at,
           deleting,
         },
         locale: p.data.locale,

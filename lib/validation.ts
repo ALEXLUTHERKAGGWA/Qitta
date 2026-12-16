@@ -107,6 +107,7 @@ const profile = z.object({
   relocation_plan: text().min(20),
   adult: z.literal(true),
   consent: z.literal(true),
+  contact_phone: z.union([z.literal(''), z.string().regex(/^\+9715\d{8}$/)]).optional(),
 });
 const settings = z
   .object({

@@ -114,9 +114,6 @@ export function dubaiToday(now = new Date()) {
   const get = (type: string) => parts.find((p) => p.type === type)!.value;
   return get('year') + '-' + get('month') + '-' + get('day');
 }
-export function storedPhoneVerified(phone: string | undefined, confirmed: unknown) {
-  return !!confirmed && validPhone(phone || '');
-}
 export function ageMonths(dob: string, now = new Date()) {
   const born = dob.split('-').map(Number),
     today = dubaiToday(now).split('-').map(Number);
@@ -226,6 +223,7 @@ export interface AdopterProfile {
   relocation_plan: string;
   adult: boolean;
   consent: boolean;
+  contact_phone?: string;
 }
 export interface Application {
   id: string;

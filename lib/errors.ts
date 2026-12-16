@@ -8,13 +8,8 @@ export function errorKey(error: unknown): string {
     over_request_rate_limit: 'authRateLimit',
     weak_password: 'weakPassword',
     same_password: 'samePassword',
-    otp_expired: 'otpError',
-    otp_disabled: 'otpError',
     captcha_failed: 'captchaNeeded',
     user_banned: 'securityError',
-    sms_send_failed: 'smsUnavailable',
-    over_sms_send_rate_limit: 'authRateLimit',
-    phone_exists: 'phoneInUse',
   };
   return keys[e?.code || ''] || e?.message || 'error';
 }

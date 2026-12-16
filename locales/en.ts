@@ -205,17 +205,10 @@ const en = {
   privacyConsent: 'I consent to the processing of my data as explained in the privacy policy.',
   checkEmail: 'Please check your email to confirm your account.',
   signedIn: 'You’re signed in.',
-  phoneTitle: 'One small step for safer adoption.',
-  phoneDesc:
-    'Verify your UAE mobile before your first application. Your number is never shown in chat unless the rescuer shares contact details.',
   phone: 'UAE mobile number',
-  sendOtp: 'Send verification code',
-  otp: '6-digit code',
-  verifyOtp: 'Verify mobile',
-  otpSent: 'A code has been sent to your mobile.',
-  verifiedPhone: 'Mobile verified',
-  demoPhone: 'No SMS is sent in the preview. Connect a provider to verify your mobile.',
-  otpError: 'Please enter the correct 6-digit code.',
+  contactPhone: 'Contact mobile (optional)',
+  contactPhoneHint:
+    'Only shared with the rescuer for your application, so they can reach you before a meeting. No verification code is sent.',
   phoneError: 'Enter a valid +971 5X XXX XXXX mobile.',
   captchaNeeded: 'Complete the security check.',
   profileTitle: 'Tell us about the home you’ll share.',
@@ -395,7 +388,7 @@ const en = {
   privacyIntro:
     'Qitta processes personal data to connect adopters with verified rescuers. This policy describes the intended service under UAE Federal Decree-Law No. 45 of 2021.',
   privacyBody:
-    'We collect sign-in details, verified mobile, adopter profiles, applications, messages, agreements and check-in photos to assess adoption suitability, prevent misuse and support follow-ups. You consent at sign-up and may request access, correction, export or deletion in Account & privacy. Your application is shared only with the relevant rescuer and admins. Vet documents remain private to their rescuer and admins. Public listings show emirate and area only. Supabase processes database, authentication and storage data; configured email and SMS providers deliver service messages. Declined and withdrawn applications and related records are scheduled for deletion after six months. Other personal data is retained only for the service and documented legal obligations. You can withdraw consent and delete your account, subject to lawful retention. Local storage remembers language, saved cats, demo progress and your authentication session. No advertising trackers or on-platform payments are used.',
+    'We collect sign-in details, an optional contact mobile, adopter profiles, applications, messages, agreements and check-in photos to assess adoption suitability, prevent misuse and support follow-ups. You consent at sign-up and may request access, correction, export or deletion in Account & privacy. Your application is shared only with the relevant rescuer and admins. Vet documents remain private to their rescuer and admins. Public listings show emirate and area only. Supabase processes database, authentication and storage data; the configured email provider delivers service messages. Declined and withdrawn applications and related records are scheduled for deletion after six months. Other personal data is retained only for the service and documented legal obligations. You can withdraw consent and delete your account, subject to lawful retention. Local storage remembers language, saved cats, demo progress and your authentication session. No advertising trackers or on-platform payments are used.',
   policyDraft:
     'Pre-launch policy: the operator’s legal name, privacy contact, processing regions and retention schedule must be completed before collecting real data.',
   guideProofBody:
