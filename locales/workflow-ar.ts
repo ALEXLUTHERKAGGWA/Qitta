@@ -38,8 +38,6 @@ export default {
   rescuerIdentityChanged:
     'غيّر منقذ معتمد بيانات الهوية أو التواصل. يرجى مراجعة ملفه وسجل التعديلات.',
   comingSoonExpired: 'انقضى تاريخ الجاهزية المتوقع. يلزم تحديث السجلات ومراجعة الإدارة.',
-  smsUnavailable: 'إرسال الرسائل غير متاح حالياً. حاول لاحقاً أو تواصل مع الدعم.',
-  phoneInUse: 'رقم الهاتف مرتبط بحساب آخر.',
   verifyDocs: 'راجعت الإعلانين ووثائقهما البيطرية الكاملة.',
   publish: 'نشر الإعلان المعتمد',
   demoReadOnly:
@@ -74,7 +72,6 @@ export default {
   agreementRequired: 'اتفاقية تبنٍ موقعة وسارية',
   recordsVerification: 'سجلات بيطرية سارية ومعتمدة',
   reservationRequired: 'حجز سارٍ للقطتين',
-  resendCode: 'إعادة إرسال رمز التحقق',
   emailUnread: 'لديك رسائل غير مقروءة عن {cat}. افتح الطلب للرد.',
   pauseListing: 'إيقاف الإعلان مؤقتاً',
   openDocs: 'فتح السجلات البيطرية الخاصة',

@@ -41,8 +41,6 @@ export default {
   rescuerIdentityChanged:
     'An approved rescuer changed their identity or contact details. Please review their profile and audit history.',
   comingSoonExpired: 'The ready-from date has passed. Updated records and admin review are needed.',
-  smsUnavailable: 'SMS delivery is unavailable. Please try again later or contact support.',
-  phoneInUse: 'This phone number is linked to another account.',
   verifyDocs: 'I reviewed both listings and their complete veterinary documents.',
   publish: 'Publish verified listing',
   demoReadOnly:
@@ -82,7 +80,6 @@ export default {
   agreementRequired: 'Signed, active adoption agreement',
   recordsVerification: 'Current admin-verified vet records',
   reservationRequired: 'An active reservation for both cats',
-  resendCode: 'Resend verification code',
   emailUnread: 'You have unread messages about {cat}. Open your application to reply.',
   pauseListing: 'Pause listing',
   openDocs: 'Open private vet records',

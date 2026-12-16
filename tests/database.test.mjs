@@ -126,23 +126,74 @@ test('RLS isolates adopter data and blocks direct role escalation', async () => 
     await assert.rejects(sql('select run_maintenance()'), /permission denied/);
   });
 });
-test('unverified phone cannot apply', async () => {
-  await sql('update auth.users set phone_confirmed_at=null where id=$1', [demoAdopter]);
-  await as(demoAdopter, () =>
-    assert.rejects(
-      action({
-        action: 'apply',
-        cat_id: catId(0),
-        answers: [
-          'This cat seems lovely.',
-          'A quiet room for settling in.',
-          'I can offer lifelong care.',
-        ],
-      }),
-      /securityError/,
-    ),
+test('email-only registration: confirmed email applies without phone, unconfirmed cannot', async () => {
+  const answers = [
+    'This cat seems lovely.',
+    'A quiet room for settling in.',
+    'I can offer lifelong care.',
+  ];
+  const emailOnly = '10000000-0000-4000-8000-000000000007';
+  await sql(
+    'insert into auth.users(id,raw_user_meta_data,phone,phone_confirmed_at,email_confirmed_at) values($1,\'{"adult":true,"consent_at":"2026-11-03","full_name":"Email only"}\',null,null,null)',
+    [emailOnly],
   );
-  await sql('update auth.users set phone_confirmed_at=now() where id=$1', [demoAdopter]);
+  const profile = {
+    full_name: 'Email only adopter',
+    emirate: 'dubai',
+    area: 'Al Barsha',
+    housing: 'apartment',
+    floor: 3,
+    netted: true,
+    pets_allowed: true,
+    other_pets: 'None',
+    kids: 'None',
+    hours_alone: 5,
+    experience: 'I have cared for cats for years.',
+    relocation_plan: 'I will take my cat with me whenever I relocate.',
+    adult: true,
+    consent: true,
+    contact_phone: '+971501234567',
+  };
+  await as(emailOnly, () => action({ action: 'save_profile', profile }));
+  await as(emailOnly, () =>
+    assert.rejects(action({ action: 'apply', cat_id: catId(4), answers }), /securityError/),
+  );
+  await sql('update auth.users set email_confirmed_at=now() where id=$1', [emailOnly]);
+  const applied = await as(emailOnly, () =>
+    action({ action: 'apply', cat_id: catId(4), answers }),
+  );
+  assert(applied.id);
+  const stored = (
+    await sql('select profile from applications where id=$1', [applied.id])
+  ).rows[0];
+  assert.equal(stored.profile.contact_phone, '+971501234567');
+});
+test('contact phone is optional but validated when present', async () => {
+  const emailOnly = '10000000-0000-4000-8000-000000000007';
+  const profile = {
+    full_name: 'Email only adopter',
+    emirate: 'dubai',
+    area: 'Al Barsha',
+    housing: 'apartment',
+    floor: 3,
+    netted: true,
+    pets_allowed: true,
+    other_pets: 'None',
+    kids: 'None',
+    hours_alone: 5,
+    experience: 'I have cared for cats for years.',
+    relocation_plan: 'I will take my cat with me whenever I relocate.',
+    adult: true,
+    consent: true,
+  };
+  await as(emailOnly, async () => {
+    await assert.rejects(
+      action({ action: 'save_profile', profile: { ...profile, contact_phone: '12345' } }),
+      /phoneError/,
+    );
+    await action({ action: 'save_profile', profile: { ...profile, contact_phone: '' } });
+    await action({ action: 'save_profile', profile });
+  });
 });
 test('application limit is enforced in Postgres', async () => {
   await as(demoAdopter, async () => {
