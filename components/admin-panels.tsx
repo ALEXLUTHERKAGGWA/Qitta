@@ -198,6 +198,16 @@ export function RescuerQueue() {
             <p>
               {t.clinic}: {r.clinic}
             </p>
+            <p>
+              {t.catsInCare}: {r.cats_in_care ?? 0}
+            </p>
+            {r.whatsapp && <p dir="ltr">{r.whatsapp}</p>}
+            {r.vet_reference && (
+              <p>
+                {t.vetReference}: {r.vet_reference}
+              </p>
+            )}
+            {r.id_proof_path && <p>{t.idProofProvided}</p>}
             {r.instagram && (
               <a href={r.instagram} target="_blank" rel="noreferrer">
                 {t.instagram}

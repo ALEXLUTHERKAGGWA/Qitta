@@ -3,6 +3,7 @@ import { emirates, normalizePhone, validPhone, type Emirate } from '@/lib/domain
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Captcha } from './auth-forms';
+import { getSupabase } from '@/lib/supabase';
 import { Check, Field, useBusy, useQitta } from './context';
 export function RescuerForm() {
   const { t, session, open, act, notify, close, state, demo } = useQitta();
@@ -17,6 +18,9 @@ export function RescuerForm() {
   const [clinic, setClinic] = useState(old?.clinic || '');
   const [wa, setWa] = useState(old?.whatsapp || '');
   const [publicWa, setPublicWa] = useState(old?.whatsapp_public || false);
+  const [catsInCare, setCatsInCare] = useState(old?.cats_in_care ?? 0);
+  const [vetReference, setVetReference] = useState(old?.vet_reference || '');
+  const [idFile, setIdFile] = useState<File | null>(null);
   const [pledge, setPledge] = useState(false);
   const run = useBusy();
   return (
@@ -36,7 +40,30 @@ export function RescuerForm() {
           onSubmit={(e) => {
             e.preventDefault();
             run(async () => {
-              if (!coverage.length || !pledge || (wa && !validPhone(wa))) throw Error('required');
+              if (!coverage.length || !pledge || !validPhone(wa)) throw Error('required');
+              if (!instagram && !website && !vetReference.trim() && !idFile && !old?.id_proof_path)
+                throw Error('required');
+              let idProofPath = old?.id_proof_path || '';
+              if (idFile && !demo) {
+                if (
+                  idFile.size > 10 * 1024 * 1024 ||
+                  !['application/pdf', 'image/jpeg', 'image/png'].includes(idFile.type)
+                )
+                  throw Error('documents');
+                const sb = await getSupabase();
+                if (!sb) throw Error('setupNeeded');
+                const ext =
+                  idFile.type === 'application/pdf'
+                    ? 'pdf'
+                    : idFile.type === 'image/png'
+                      ? 'png'
+                      : 'jpg';
+                idProofPath = `${session.id}/id-proof-${crypto.randomUUID()}.${ext}`;
+                const { error } = await sb.storage
+                  .from('vet-documents')
+                  .upload(idProofPath, idFile, { upsert: false });
+                if (error) throw error;
+              } else if (idFile) idProofPath = 'demo/' + idFile.name;
               await act('save_rescuer', {
                 captcha_token: token,
                 rescuer: {
@@ -47,8 +74,11 @@ export function RescuerForm() {
                   instagram,
                   website,
                   clinic,
-                  whatsapp: wa ? normalizePhone(wa) : '',
+                  whatsapp: normalizePhone(wa),
                   whatsapp_public: publicWa,
+                  cats_in_care: catsInCare,
+                  vet_reference: vetReference,
+                  id_proof_path: idProofPath,
                 },
               });
               notify(old?.status === 'approved' ? t.profileUpdated : t.approvalPending);
@@ -108,7 +138,34 @@ export function RescuerForm() {
             <input required value={clinic} onChange={(e) => setClinic(e.target.value)} />
           </Field>
           <Field label={t.whatsappOpt}>
-            <input type="tel" dir="ltr" value={wa} onChange={(e) => setWa(e.target.value)} />
+            <input
+              type="tel"
+              dir="ltr"
+              required
+              value={wa}
+              onChange={(e) => setWa(e.target.value)}
+            />
+          </Field>
+          <Field label={t.catsInCare}>
+            <input
+              type="number"
+              min={0}
+              max={500}
+              required
+              value={catsInCare}
+              onChange={(e) => setCatsInCare(+e.target.value)}
+            />
+          </Field>
+          <p className="muted small">{t.proofHelp}</p>
+          <Field label={t.vetReference}>
+            <input value={vetReference} onChange={(e) => setVetReference(e.target.value)} />
+          </Field>
+          <Field label={t.idProof}>
+            <input
+              type="file"
+              accept="application/pdf,image/jpeg,image/png"
+              onChange={(e) => setIdFile(e.target.files?.[0] || null)}
+            />
           </Field>
           <Check
             label={t.whatsappConsent}
