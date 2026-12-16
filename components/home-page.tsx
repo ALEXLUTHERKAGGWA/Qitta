@@ -63,8 +63,8 @@ export function HomePage() {
           <div className="hero-visual">
             <div className="hero-image">
               <img
-                src="/images/hero.webp"
-                srcSet="/images/hero-small.webp 560w, /images/hero.webp 1000w"
+                src="https://vajkddkrehaclpckwvap.supabase.co/storage/v1/object/public/cat-media/brand/hero-2026-12-17.webp"
+                srcSet="https://vajkddkrehaclpckwvap.supabase.co/storage/v1/object/public/cat-media/brand/hero-2026-12-17-small.webp 560w, https://vajkddkrehaclpckwvap.supabase.co/storage/v1/object/public/cat-media/brand/hero-2026-12-17.webp 1000w"
                 sizes="(max-width: 700px) 92vw, (max-width: 1200px) 46vw, 520px"
                 width={1000}
                 height={1400}

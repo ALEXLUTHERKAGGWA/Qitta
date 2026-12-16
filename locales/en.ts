@@ -40,7 +40,7 @@ const en = {
     'Meet rescued cats across the UAE, each with a story, a little personality, and a whole lot of love to give.',
   meetCats: 'Find your companion',
   heroSecondary: 'How adoption works',
-  heroPhoto: 'An orange rescue cat resting in a warm, sunlit home',
+  heroPhoto: 'A white and tabby rescue cat with green eyes resting in the sunlight',
   heroTag: 'YOUR SOFA IS MISSING SOMEONE',
   heroCat: 'Miso',
   heroCatDesc: 'Professional napper. Future best friend.',
