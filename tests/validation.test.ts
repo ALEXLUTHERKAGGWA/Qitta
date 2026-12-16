@@ -106,3 +106,42 @@ test('Realtime messages newer than an action response retain their unread count'
   };
   assert.equal(mergeApplication(previous, base, 'viewer').unread_count, 1);
 });
+test('rescuer verification requires phone, cats in care and one proof', () => {
+  const rescuer = {
+    name: 'Kind Rescue',
+    name_ar: '',
+    kind: 'individual',
+    emirates: ['dubai'],
+    instagram: '',
+    website: '',
+    clinic: 'Partner clinic',
+    whatsapp: '+971501234567',
+    whatsapp_public: false,
+    cats_in_care: 4,
+    vet_reference: '',
+    id_proof_path: '',
+  };
+  // No proof at all fails.
+  assert.throws(() => validateAction({ action: 'save_rescuer', rescuer }));
+  // Each proof route passes.
+  for (const proof of [
+    { instagram: 'https://instagram.com/kindrescue' },
+    { website: 'https://example.org/rescue' },
+    { vet_reference: 'Partner clinic, Dr A, known for two years' },
+    { id_proof_path: 'user/id-proof-1.jpg' },
+  ])
+    assert(validateAction({ action: 'save_rescuer', rescuer: { ...rescuer, ...proof } }));
+  // Phone and cats-in-care are required.
+  assert.throws(() =>
+    validateAction({
+      action: 'save_rescuer',
+      rescuer: { ...rescuer, instagram: 'https://instagram.com/x', whatsapp: '' },
+    }),
+  );
+  assert.throws(() =>
+    validateAction({
+      action: 'save_rescuer',
+      rescuer: { ...rescuer, instagram: 'https://instagram.com/x', cats_in_care: -1 },
+    }),
+  );
+});
