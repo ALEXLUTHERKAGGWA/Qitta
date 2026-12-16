@@ -38,3 +38,15 @@ Production CRON_SECRET rotated and mirrored in Vault qitta_cron_secret;
 qitta_app_origin=https://qitta-steel.vercel.app until DNS cutover, then
 update Vault origin to https://qitta.ae. Manual pg_net trigger returned
 200 sent:0 (outbox empty).
+
+## 2026-12-16 — Rescuer verification and adoption fees
+
+Alex decided:
+- Rescuer verification is manual review by Kevin (moderator/admin).
+  Rescuers submit full name, emirate coverage, phone, cats in care, and
+  proof: Emirates ID photo OR established rescue social account OR vet
+  clinic reference. Unverified rescuers cannot publish; every listing is
+  admin-approved in v1.
+- Adoption fees are rescuer-set to recover vet costs, shown upfront on
+  the cat profile before applying, paid directly adopter -> rescuer at
+  handover. Qitta takes no cut in v1. No fee amount is stated in policy.
