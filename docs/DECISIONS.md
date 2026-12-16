@@ -60,3 +60,9 @@ Alex decided: Google sign-in is out for v1; registration stays email-only.
 Google button hidden in UI (flag GOOGLE_SIGN_IN_ENABLED=false in
 components/auth-forms.tsx, easily re-enabled); Supabase Google provider
 remains disabled. Revisit after launch if sign-up friction is a bottleneck.
+
+## 2026-12-16 — Launch
+
+Alex: "flip the switch." QITTA_LAUNCH_APPROVED=true in Vercel Production
+(Preview remains false). qitta.ae live with real sign-in/applications.
+Kevin admin set-password link sent to kevin@qitta.ae from hello@qitta.ae.
