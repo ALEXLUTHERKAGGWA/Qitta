@@ -6,6 +6,10 @@ import { getSupabase } from '@/lib/supabase';
 import { ArrowUpRight, PawPrint } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Field, useBusy, useQitta } from './context';
+// Google sign-in is OUT for v1 (Alex, 2026-12-16 — email-only registration;
+// Supabase Google provider disabled). Flip to true + enable the provider in
+// Supabase Auth to re-enable; button code below is kept intact.
+const GOOGLE_SIGN_IN_ENABLED = false;
 declare global {
   interface Window {
     turnstile?: {
@@ -146,30 +150,34 @@ export function AuthForm() {
           <button type="button" className="text-link small" onClick={() => open('privacy')}>
             {t.privacy}
           </button>
-          <button
-            className="button button-outline full"
-            disabled={!adult || !consent}
-            onClick={() =>
-              run(async () => {
-                localStorage.setItem('qitta-auth-consent', new Date().toISOString());
-                rememberAuthLanguage();
-                const sb = await getSupabase();
-                rememberOAuthCat(sessionStorage, cat?.id);
-                const result = await sb!.auth.signInWithOAuth({
-                  provider: 'google',
-                  options: { redirectTo: new URL('/', location.origin).href },
-                });
-                if (result.error) {
-                  rememberOAuthCat(sessionStorage);
-                  throw result.error;
+          {GOOGLE_SIGN_IN_ENABLED && (
+            <>
+              <button
+                className="button button-outline full"
+                disabled={!adult || !consent}
+                onClick={() =>
+                  run(async () => {
+                    localStorage.setItem('qitta-auth-consent', new Date().toISOString());
+                    rememberAuthLanguage();
+                    const sb = await getSupabase();
+                    rememberOAuthCat(sessionStorage, cat?.id);
+                    const result = await sb!.auth.signInWithOAuth({
+                      provider: 'google',
+                      options: { redirectTo: new URL('/', location.origin).href },
+                    });
+                    if (result.error) {
+                      rememberOAuthCat(sessionStorage);
+                      throw result.error;
+                    }
+                  })
                 }
-              })
-            }
-          >
-            <span className="google-g">G</span>
-            {t.google}
-          </button>
-          <div className="or-line">{t.or}</div>
+              >
+                <span className="google-g">G</span>
+                {t.google}
+              </button>
+              <div className="or-line">{t.or}</div>
+            </>
+          )}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -306,4 +314,3 @@ export function PasswordRecoveryForm() {
     </>
   );
 }
-

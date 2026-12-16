@@ -53,3 +53,10 @@ Alex decided:
 
 ## 2026-12-16 — DNS cutover to Vercel
 qitta.ae apex A -> 76.76.21.21, www CNAME -> cname.vercel-dns.com (308 to apex), TTL 300. Mail/Resend DNS preserved. Cron Vault origin updated to https://qitta.ae. Rollback: apex A 162.159.143.30 + 172.66.3.26, www CNAME qitta.ae.
+
+## 2026-12-16 — Google sign-in OUT for v1
+
+Alex decided: Google sign-in is out for v1; registration stays email-only.
+Google button hidden in UI (flag GOOGLE_SIGN_IN_ENABLED=false in
+components/auth-forms.tsx, easily re-enabled); Supabase Google provider
+remains disabled. Revisit after launch if sign-up friction is a bottleneck.
