@@ -19,6 +19,9 @@ export interface Rescuer {
   status: string;
   whatsapp?: string;
   whatsapp_public?: boolean;
+  cats_in_care?: number;
+  vet_reference?: string;
+  id_proof_path?: string;
 }
 export const seedRescuers: Rescuer[] = [
   {
@@ -31,6 +34,10 @@ export const seedRescuers: Rescuer[] = [
     website: '',
     clinic: 'Sample partner clinic · Dubai',
     status: 'approved',
+    whatsapp: '+971501234567',
+    cats_in_care: 6,
+    vet_reference: 'Sample partner clinic reference',
+    id_proof_path: '',
   },
   {
     id: rescuerIds[1],
@@ -42,6 +49,10 @@ export const seedRescuers: Rescuer[] = [
     website: '',
     clinic: 'Sample partner clinic · Abu Dhabi',
     status: 'approved',
+    whatsapp: '+971501234567',
+    cats_in_care: 4,
+    vet_reference: 'Sample partner clinic reference',
+    id_proof_path: '',
   },
   {
     id: rescuerIds[2],
@@ -53,6 +64,10 @@ export const seedRescuers: Rescuer[] = [
     website: '',
     clinic: 'Sample partner clinic · Ajman',
     status: 'approved',
+    whatsapp: '+971501234567',
+    cats_in_care: 3,
+    vet_reference: 'Sample partner clinic reference',
+    id_proof_path: '',
   },
 ];
 const names = [

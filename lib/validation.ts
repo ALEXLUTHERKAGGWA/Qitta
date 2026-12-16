@@ -195,9 +195,15 @@ const schemas: Record<string, z.ZodTypeAny> = {
       instagram: text(500),
       website: text(500),
       clinic: text(200).min(3),
-      whatsapp: text(30),
+      whatsapp: z.string().regex(/^\+9715\d{8}$/),
       whatsapp_public: z.boolean(),
-    }),
+      cats_in_care: z.number().int().min(0).max(500),
+      vet_reference: text(500),
+      id_proof_path: text(500),
+    }).refine(
+      (r) => !!(r.instagram || r.website || r.vet_reference.trim() || r.id_proof_path),
+      { message: 'proofRequired' },
+    ),
     ...captcha,
   }),
 };
